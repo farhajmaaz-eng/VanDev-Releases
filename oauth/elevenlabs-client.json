@@ -1,6 +1,6 @@
 {
   "client_id": "https://raw.githubusercontent.com/farhajmaaz-eng/VanDev-Releases/main/oauth/elevenlabs-client.json",
-  "client_name": "VanDev",
+  "client_name": "RoXenith",
   "client_uri": "https://github.com/farhajmaaz-eng/VanDev-Releases",
   "application_type": "native",
   "redirect_uris": ["http://127.0.0.1:43678/elevenlabs/callback"],
