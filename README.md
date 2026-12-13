@@ -2,7 +2,7 @@
 
 RoXenith is a Windows app for building Roblox experiences with AI. Use it alongside Roblox Studio to create models, design interfaces, inspect scripts and review changes.
 
-**[Download RoXenith for Windows](https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/RoXenith-Setup.exe)** · [Latest release notes](https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest) · [Blender add-on](https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/RoXenith-Blender-Addon.zip)
+[Official website](https://roxenith.xyz/) · **[Download RoXenith for Windows](https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/RoXenith-Setup.exe)** · [Latest release notes](https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest) · [Blender add-on](https://github.com/farhajmaaz-eng/VanDev-Releases/releases/latest/download/RoXenith-Blender-Addon.zip)
 
 ## Getting started
 
