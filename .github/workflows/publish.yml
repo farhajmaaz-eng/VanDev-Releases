@@ -1,0 +1,53 @@
+name: Publish verified Windows package
+on:
+  push:
+    branches: [main]
+    paths: ['release.json']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-windows
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download the owner-selected, signed build from the public build window
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          source=farhajmaaz-eng/VanDev
+          tag=$(jq -er .tag release.json)
+          run=$(jq -er .run release.json)
+          digest=$(jq -er .sha256 release.json)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && "$run" =~ ^[0-9]+$ && "$digest" =~ ^[a-f0-9]{64}$ ]]
+          gh api "repos/$source/actions/runs/$run" | jq -e '
+            .path == ".github/workflows/release.yml" and .conclusion == "success" and
+            .event == "push" and .actor.login == "farhajmaaz-eng"'
+          artifact=$(gh api "repos/$source/actions/runs/$run/artifacts" | jq -er \
+            --arg name "RoXenith-Signed-Release-$tag" --arg digest "sha256:$digest" '
+            [.artifacts[] | select(.name == $name and .digest == $digest and .expired == false)]
+            | if length == 1 then .[0].id else error("Expected one verified artifact") end')
+          gh api "repos/$source/actions/artifacts/$artifact/zip" > package.zip
+          echo "$digest  package.zip" | sha256sum --check
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+      - name: Verify release files and compatibility aliases
+        run: python3 verify.py package.zip "$TAG"
+      - name: Publish the complete package and notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" assets/* --title "RoXenith $TAG" --notes-file RELEASE_NOTES.md --latest
